@@ -2,6 +2,7 @@ from django.urls import path
 from rest_framework.routers import DefaultRouter
 from . import ops, portal, views 
 from .occasions import Occasions, current_occasion
+from api.sitemap import sitemap_xml
 
 router = DefaultRouter()
 router.register("jobs", views.Jobs, basename="job")
@@ -31,6 +32,8 @@ urlpatterns = [
     path("sponsored/", ops.serve),
     path("sponsored/<int:pk>/view/", ops.impression),
     path("sponsored/<int:pk>/click/", ops.click),
+    path("sitemap.xml", sitemap_xml),
+
 ] + router.urls
 
 portal_router = DefaultRouter()
