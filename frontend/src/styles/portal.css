@@ -428,9 +428,17 @@
   cursor: not-allowed;
 }
 
-.portal :is(input,select,textarea,button):focus-visible,.signin :is(input,select,button):focus-visible,.login :is(input,select,button):focus-visible {
+.portal :is(input,select,textarea):focus,
+.signin :is(input,select):focus,
+.login :is(input,select):focus {
   outline: none;
-  border-color: var(--blue-500);
+  box-shadow: none;
+}
+
+.portal button:focus-visible,
+.signin button:focus-visible,
+.login button:focus-visible {
+  outline: none;
   box-shadow: var(--focus);
 }
 
@@ -3328,10 +3336,10 @@
 .login-page .login-error { display: flex; gap: 8px; margin: 0 0 16px; padding: 10px 12px; font-size: 13px; color: #c2272d; background: #fce9ea; border: 1px solid #f4c6c8; border-radius: 4px; }
 .login-page .login-field { position: relative; margin-bottom: 20px; }
 .login-page .login-float-label { position: absolute; top: 0; left: 11px; z-index: 2; transform: translateY(-50%); padding: 0 6px; background: #fff; font-size: 12px; font-weight: 600; line-height: 1; color: var(--ink); }
-.login-page .login-field:focus-within .login-float-label { color: var(--teal); }
+
 .login-page .login-input { display: block; width: 100%; height: 46px; padding: 0 14px; font: inherit; font-size: 15px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 6px; }
 .login-page .login-input--toggle { padding-right: 46px; }
-.login-page .login-input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15,118,110,.18); }
+.login-page .login-input:focus { outline: none; }
 .login-page .login-eye { position: absolute; top: 6px; right: 6px; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 3px; background: none; color: #5c7079; font-size: 17px; }
 .login-page .login-eye:hover { color: var(--teal); background: var(--sky); }
 .login-page .login-submit { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 46px; border: 0; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 700; color: var(--navy); background: var(--amber); cursor: pointer; }
@@ -3372,7 +3380,7 @@
 }
 
 .login-page .login-input:-webkit-autofill:focus {
-  box-shadow: 0 0 0 1000px #fff inset, 0 0 0 3px rgba(15,118,110,.18);
+  box-shadow: 0 0 0 1000px #fff inset;
 }
 
 /* ---------- Ads, accounts, security, audit and report pages ---------- */
