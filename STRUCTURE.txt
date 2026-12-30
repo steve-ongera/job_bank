@@ -1,0 +1,149 @@
+﻿job_bank/
+|-- backend/
+|   |-- api/
+|   |   |-- management/
+|   |   |   |-- commands/
+|   |   |   |   |-- __init__.py
+|   |   |   |   \-- seed.py
+|   |   |   \-- __init__.py
+|   |   |-- __init__.py
+|   |   |-- admin.py
+|   |   |-- audit.py
+|   |   |-- models.py
+|   |   |-- models_ops.py
+|   |   |-- occasions.py
+|   |   |-- ops.py
+|   |   |-- portal.py
+|   |   |-- security.py
+|   |   |-- serializers.py
+|   |   |-- tests.py
+|   |   |-- urls.py
+|   |   \-- views.py
+|   |-- flyjobs/
+|   |   |-- __init__.py
+|   |   |-- settings.py
+|   |   \-- urls.py
+|   |-- private_media/
+|   |   |-- ads/
+|   |   |   \-- kenya_airways.jpg
+|   |   |-- applications/
+|   |   |   \-- cv/
+|   |   |       \-- HaulierInvoice_DPK-TINV-2026-00050.pdf
+|   |   |-- company_logos/
+|   |   |   |-- cargo.png
+|   |   |   |-- CCBA-Logo-Vertical-768x1391.webp
+|   |   |   |-- kpa.jpg
+|   |   |   \-- kq.jpg
+|   |   |-- occasions/
+|   |   |   |-- 70dbc4a2-9226-4440-902e-f5fb558dcd0f.gif
+|   |   |   |-- 70dbc4a2-9226-4440-902e-f5fb558dcd0f_2pF2wDo.gif
+|   |   |   |-- Animated_Christmas_Card_GIF_by_PwC_Singapore.gif
+|   |   |   |-- Animated_Christmas_Card_GIF_by_PwC_Singapore_B2V07TC.gif
+|   |   |   |-- hny-2027.png
+|   |   |   \-- hny-2027_hTN7WTJ.png
+|   |   \-- sponsored/
+|   |       |-- kenya_airways.jpg
+|   |       \-- msc-maritime-ad.jpg
+|   |-- manage.py
+|   \-- requirements.txt
+|-- frontend/
+|   |-- public/
+|   |   \-- logo.jpeg
+|   |-- src/
+|   |   |-- assets/
+|   |   |   |-- company_profile.webp
+|   |   |   \-- logo.jpeg
+|   |   |-- components/
+|   |   |   |-- AdminLayout.jsx
+|   |   |   |-- AdSlot.jsx
+|   |   |   |-- Box.jsx
+|   |   |   |-- CompanyForm.jsx
+|   |   |   |-- CompanyListing.jsx
+|   |   |   |-- CompanyLogo.jsx
+|   |   |   |-- CompanyPosting.jsx
+|   |   |   |-- CookieBanner.jsx
+|   |   |   |-- DataTable.jsx
+|   |   |   |-- DeadLink.jsx
+|   |   |   |-- DetailView.jsx
+|   |   |   |-- Directory.jsx
+|   |   |   |-- EmployerLayout.jsx
+|   |   |   |-- Field.jsx
+|   |   |   |-- InboxManager.jsx
+|   |   |   |-- JobRow.jsx
+|   |   |   |-- Modal.jsx
+|   |   |   |-- Page.jsx
+|   |   |   |-- PageLoader.jsx
+|   |   |   |-- PortalLayout.jsx
+|   |   |   |-- ProtectedRoute.jsx
+|   |   |   |-- ResourceForm.jsx
+|   |   |   |-- ResourceManager.jsx
+|   |   |   |-- SeasonalDecor.jsx
+|   |   |   |-- SendForm.jsx
+|   |   |   |-- Sidebar.jsx
+|   |   |   |-- SiteLayout.jsx
+|   |   |   |-- Status.jsx
+|   |   |   |-- SuggestInput.jsx
+|   |   |   \-- ui.jsx
+|   |   |-- config/
+|   |   |   \-- adminFields.js
+|   |   |-- context/
+|   |   |   \-- AuthContext.jsx
+|   |   |-- hooks/
+|   |   |   \-- useLoad.js
+|   |   |-- pages/
+|   |   |   |-- admin/
+|   |   |   |   |-- Ads.jsx
+|   |   |   |   |-- Applications.jsx
+|   |   |   |   |-- Articles.jsx
+|   |   |   |   |-- AuditLogs.jsx
+|   |   |   |   |-- Companies.jsx
+|   |   |   |   |-- Dashboard.jsx
+|   |   |   |   |-- Employers.jsx
+|   |   |   |   |-- Jobs.jsx
+|   |   |   |   |-- Login.jsx
+|   |   |   |   |-- Messages.jsx
+|   |   |   |   |-- Occasions.jsx
+|   |   |   |   |-- Reports.jsx
+|   |   |   |   |-- Security.jsx
+|   |   |   |   |-- Subscribers.jsx
+|   |   |   |   \-- Users.jsx
+|   |   |   |-- auth/
+|   |   |   |   |-- Login.jsx
+|   |   |   |   \-- RegisterEmployer.jsx
+|   |   |   |-- employer/
+|   |   |   |   |-- Applications.jsx
+|   |   |   |   |-- CompanyProfile.jsx
+|   |   |   |   |-- Dashboard.jsx
+|   |   |   |   \-- Jobs.jsx
+|   |   |   \-- website/
+|   |   |       |-- About.jsx
+|   |   |       |-- Apply.jsx
+|   |   |       |-- ArticleDetail.jsx
+|   |   |       |-- CareerAdvice.jsx
+|   |   |       |-- Companies.jsx
+|   |   |       |-- CompanyDetail.jsx
+|   |   |       |-- Contact.jsx
+|   |   |       |-- Home.jsx
+|   |   |       |-- JobDetail.jsx
+|   |   |       \-- NotFound.jsx
+|   |   |-- services/
+|   |   |   |-- api.js
+|   |   |   \-- consent.js
+|   |   |-- styles/
+|   |   |   |-- extras.css
+|   |   |   |-- index.css
+|   |   |   |-- occasions.css
+|   |   |   \-- portal.css
+|   |   |-- utils/
+|   |   |   \-- formatDate.js
+|   |   |-- App.jsx
+|   |   \-- main.jsx
+|   |-- .gitignore
+|   |-- index.html
+|   |-- package.json
+|   |-- README.md
+|   |-- reorganize.ps1
+|   \-- vite.config.js
+|-- .gitignore
+|-- README.md
+\-- SETUP.md
