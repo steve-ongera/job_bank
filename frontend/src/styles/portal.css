@@ -3479,3 +3479,53 @@
   .portal .modal__box { translate: none !important; }
   .portal .modal__head--drag { cursor: default; touch-action: auto; }
 }
+
+
+/* ---------- Register page ---------- */
+.login-page .reg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-page .reg-form .login-input {
+  margin: 0;
+  padding: 0 14px;
+}
+
+.login-page select.login-input {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  cursor: pointer;
+}
+
+.login-page .login-input::placeholder,
+.login-page select.login-input:has(option[value=""]:checked) {
+  color: #5c7079;
+}
+
+.login-page .reg-password {
+  position: relative;
+}
+
+.login-page .reg-password .login-input {
+  padding-right: 46px;
+}
+
+.login-page .reg-consent {
+  align-items: flex-start;
+  gap: 10px;
+  margin: 4px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.login-page .reg-consent input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+}
+
+.login-page .reg-intro {
+  margin-bottom: 16px;
+}

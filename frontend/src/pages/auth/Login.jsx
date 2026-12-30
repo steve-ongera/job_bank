@@ -1,4 +1,4 @@
-// src/pages/Login.jsx
+// src/pages/auth/Login.jsx
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, token } from '../../services/api'
@@ -48,12 +48,16 @@ export default function Login() {
   return (
     <div className="login-page">
       <div className="login-card">
+        <p style={{ margin: '0 0 12px', fontSize: 13 }}>
+          <Link to="/"><i className="bi bi-arrow-left" /> Home</Link>
+        </p>
+
         <div className="login-header">
           <h1 className="login-title">AeroMarine</h1>
           <p className="login-portal">{challenge ? 'Verify it is you' : 'Sign in'}</p>
           <p className="login-subtitle">{challenge
             ? 'Enter the 6-digit code we emailed you. It expires in 10 minutes.'
-            : 'For job seekers, employers and administrators'}</p>
+            : 'For job seekers, employers, recruiters and administrators'}</p>
         </div>
 
         {error && <p className="login-error" role="alert"><i className="bi bi-exclamation-circle" /> {error}</p>}
@@ -65,7 +69,7 @@ export default function Login() {
               <label className="login-float-label" htmlFor="username">Email or username</label>
               <input id="username" className="login-input" autoComplete="username" required value={username} onChange={e => setUsername(e.target.value)} />
             </div>
-            <div className="login-field">
+            <div className="login-field" style={{ marginBottom: 8 }}>
               <label className="login-float-label" htmlFor="password">Password</label>
               <input id="password" className="login-input login-input--toggle" type={show ? 'text' : 'password'} autoComplete="current-password"
                 required value={password} onChange={e => setPassword(e.target.value)} />
@@ -73,6 +77,9 @@ export default function Login() {
                 <i className={`bi bi-eye${show ? '-slash' : ''}`} />
               </button>
             </div>
+            <p style={{ margin: '0 0 16px', textAlign: 'right', fontSize: 13 }}>
+              <Link to="/reset-password">Forgot password?</Link>
+            </p>
           </> : <div className="login-field">
             <label className="login-float-label" htmlFor="code">Code</label>
             <input id="code" className="login-input login-code" inputMode="numeric" autoComplete="one-time-code" pattern="\d{6}" maxLength={6}
@@ -86,11 +93,7 @@ export default function Login() {
               <button type="button" className="linklike" onClick={resend}>Send a new code</button>
               <button type="button" className="linklike" onClick={restart}>Start again</button>
             </div>
-          : <>
-              <p className="login-register">Hiring? <Link to="/register/employer">Register as an employer</Link></p>
-              <p className="login-register">Looking for work? <Link to="/register">Create an account</Link></p>
-              <p className="login-register"><Link to="/reset-password">Forgot password?</Link></p>
-            </>}
+          : <p className="login-register">New here? <Link to="/register">Create an account</Link></p>}
       </div>
     </div>
   )

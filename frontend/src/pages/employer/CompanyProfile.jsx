@@ -4,134 +4,90 @@ import { Link } from 'react-router-dom'
 import useLoad from '../../hooks/useLoad'
 import Status from '../../components/Status.jsx'
 import { PageHead } from '../../components/ui.jsx'
-import CompanyLogo from '../../components/CompanyLogo.jsx'
 import { api } from '../../services/api'
 
-const SECTIONS = [
-  { title: 'Company details', icon: 'building', fields: [
-    { name: 'name', label: 'Company name', required: true },
-    { name: 'website', label: 'Website', type: 'url', hint: 'Include https://' },
-    { name: 'about', label: 'About the company', area: true },
-  ] },
-  { title: 'Contact and location', icon: 'geo-alt', fields: [
-    { name: 'email', label: 'Email', type: 'email' },
-    { name: 'phone', label: 'Phone' },
-    { name: 'city', label: 'City' },
-    { name: 'address', label: 'Address' },
-  ] },
-]
+// [field, label, weight, required]. Keep in step with profile_percent() in portal.py
+const FIELDS = [['name', 'Company name', 10, true], ['about', 'About the company', 20, true], ['email', 'Email', 15, true],
+  ['phone', 'Phone', 15, true], ['city', 'City', 15, true], ['address', 'Address', 15, true],
+  ['logo', 'Logo', 5, false], ['website', 'Website', 5, false]]
+const NEEDED = 90
+
+const Star = () => <span style={{ color: '#dc3d43' }} aria-hidden="true"> *</span>
 
 export default function CompanyProfile() {
   const [version, setVersion] = useState(0)
-  const [busy, setBusy] = useState(false)
-  const [notice, setNotice] = useState('')
-  const [failed, setFailed] = useState('')
-  const [preview, setPreview] = useState('')
-  const { data, error } = useLoad(api.employer.company, `company-${version}`)
+  const [message, setMessage] = useState('')
+  const { data, error } = useLoad(() => api.employer.company(), `company-${version}`)
   if (!data) return <Status error={error} />
 
-  const all = SECTIONS.flatMap(s => s.fields)
-  const missing = all.filter(f => !data[f.name])
-  const complete = Math.round(((all.length - missing.length) / all.length) * 100)
+  const percent = FIELDS.reduce((sum, [key, , weight]) => sum + (data[key] ? weight : 0), 0)
+  const missing = FIELDS.filter(([key]) => !data[key]).map(([, label]) => label)
 
   const save = async e => {
     e.preventDefault()
-    const form = e.target
-    const body = new FormData(form)
+    const body = new FormData(e.target)
     if (!body.get('logo')?.size) body.delete('logo')
-    setBusy(true)
-    setNotice('')
-    setFailed('')
-    try {
-      await api.employer.saveCompany(body)
-      setNotice('Company profile saved.')
-      form.elements.logo.value = ''
-      setPreview('')
-      setVersion(v => v + 1)
-    } catch (err) {
-      setFailed(err.message)
-    }
-    setBusy(false)
+    try { await api.employer.saveCompany(body); setMessage('Profile saved'); setVersion(v => v + 1) }
+    catch (err) { setMessage(err.message) }
   }
 
-  const pickLogo = e => {
-    const file = e.target.files[0]
-    setFailed('')
-    if (file && file.size > 2 * 1024 * 1024) {
-      e.target.value = ''
-      setPreview('')
-      setFailed('The logo must be 2 MB or smaller.')
-      return
-    }
-    setPreview(file ? URL.createObjectURL(file) : '')
+  const input = (name, type = 'text', hint) => {
+    const [, label, , required] = FIELDS.find(f => f[0] === name)
+    return <label className="field">
+      <span className="field__label">{label}{required && <Star />}</span>
+      <input name={name} type={type} required={required} defaultValue={data[name]} />
+      {hint && <span className="field__hint">{hint}</span>}
+    </label>
   }
 
   return <>
-    <PageHead title="Company profile" home="/employer" sub="What candidates see about you">
-      <Link className="btn btn--outline-primary" to={`/companies/${data.slug}`}>
-        <i className="bi bi-eye" /> View public page
-      </Link>
-    </PageHead>
-    {notice && <div className="alert--success" role="status">{notice}</div>}
-    {failed && <div className="alert--danger" role="alert">{failed}</div>}
+    <div className="page-head">
+      <PageHead title="Company profile" sub="What candidates see about you" />
+      <Link className="btn ghost" to={`/companies/${data.slug}`}>View public page</Link>
+    </div>
+    {message && <p role="status">{message}</p>}
 
-    <section className="card u-mb-3">
-      <div className="card__body u-flex u-center u-gap-3">
-        <CompanyLogo src={data.logo} name={data.name} size={56} />
-        <div>
-          <h2 className="card__title">{data.name}</h2>
-          <small>{data.city || 'City not set'}, {data.country}</small>
-        </div>
-        <span className={data.is_verified ? 'badge--success' : 'badge--warning'}>
-          <i className={`bi bi-${data.is_verified ? 'patch-check' : 'clock'}`} />
-          {data.is_verified ? 'Verified' : 'Not verified'}
-        </span>
-      </div>
-    </section>
+    <div className="card card__body u-mb-3">
+      <strong>{data.name}</strong> {data.is_verified && <span className="badge--success">Verified</span>}
+      <p>Profile completeness: {percent}%</p>
+      <div className="progress"><span style={{ width: `${percent}%` }} /></div>
+      {percent < NEEDED
+        ? <div className="alert--warning u-mt-3">Reach {NEEDED}% to post jobs. Still to add: {missing.join(', ')}.</div>
+        : <p>Your profile is ready. <Link to="/employer/jobs">Post a job</Link></p>}
+      <small>Fields marked with <Star /> are required.</small>
+    </div>
 
-    <section className="card u-mb-3">
-      <div className="card__body meter">
-        <p><span>Profile completeness</span><b>{complete}%</b></p>
-        <div className="progress"><span style={{ width: `${complete}%` }} /></div>
-        {missing.length > 0 && <small>Still to add: {missing.map(f => f.label.toLowerCase()).join(', ')}</small>}
-      </div>
-    </section>
-
-    <form onSubmit={save} onReset={() => setPreview('')}>
+    <form key={version} onSubmit={save}>
       <section className="card u-mb-3">
-        <div className="card__head">
-          <h2 className="card__title"><i className="bi bi-image" /> Company logo</h2>
-        </div>
-        <div className="card__body u-flex u-center u-gap-4">
-          <CompanyLogo src={preview || data.logo} name={data.name} size={96} />
-          <label className="field">
-            <span className="field__label">Upload a new logo</span>
-            <input type="file" name="logo" accept="image/png,image/jpeg,image/webp" onChange={pickLogo} />
-            <span className="field__hint">PNG, JPG or WEBP, up to 2 MB. Save the profile to apply it.</span>
+        <div className="card__head"><h2 className="card__title">Company details</h2></div>
+        <div className="card__body form-grid">
+          {input('name')}
+          {input('website', 'url', 'Include https://')}
+          <label className="field span-2">
+            <span className="field__label">About the company<Star /></span>
+            <textarea name="about" rows={6} required defaultValue={data.about} />
+          </label>
+          <label className="field span-2">
+            <span className="field__label">Logo</span>
+            {data.logo && <img src={data.logo} alt="Current logo" style={{ width: 90, height: 90, objectFit: 'contain' }} />}
+            <input name="logo" type="file" accept=".png,.jpg,.jpeg,.webp" />
+            <span className="field__hint">PNG, JPG or WEBP, up to 2 MB</span>
           </label>
         </div>
       </section>
-
-      {SECTIONS.map(section => <section className="card u-mb-3" key={section.title}>
-        <div className="card__head">
-          <h2 className="card__title"><i className={`bi bi-${section.icon}`} /> {section.title}</h2>
-        </div>
+      <section className="card">
+        <div className="card__head"><h2 className="card__title">Contact and location</h2></div>
         <div className="card__body form-grid">
-          {section.fields.map(f => <label key={f.name} className={`field${f.area ? ' span-2' : ''}`}>
-            <span className="field__label">{f.label}</span>
-            {f.area
-              ? <textarea name={f.name} rows="6" defaultValue={data[f.name]} />
-              : <input name={f.name} type={f.type || 'text'} defaultValue={data[f.name]} required={f.required} />}
-            {f.hint && <span className="field__hint">{f.hint}</span>}
-          </label>)}
+          {input('email', 'email')}
+          {input('phone', 'tel')}
+          {input('city')}
+          {input('address')}
         </div>
-      </section>)}
-      <div className="u-flex u-end u-gap-2">
-        <button type="reset">Undo changes</button>
-        <button className="btn" disabled={busy}>
-          <i className="bi bi-check-lg" /> {busy ? 'Saving…' : 'Save profile'}
-        </button>
-      </div>
+        <div className="card__foot">
+          <button type="reset">Undo changes</button>
+          <button className="btn">Save profile</button>
+        </div>
+      </section>
     </form>
   </>
 }
