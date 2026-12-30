@@ -37,7 +37,7 @@ export default function PortalLayout({ title, base, links, role }) {
 
   return <div className={`portal${toggled ? ' is-toggled' : ''}`}>
     <aside className="portal__side">
-      <div className="portal__brand"><i className="bi bi-airplane-engines" /> AeroMarine</div>
+      <div className="portal__brand"> Cloud 360 </div>
       <nav className="portal__links">
         {links.map(l => !l.items ? item(l) : <div key={l.title}>
           <button className={`portal__group${closed[l.title] ? ' is-closed' : ''}`} onClick={() => setClosed({ ...closed, [l.title]: !closed[l.title] })}>

@@ -16,7 +16,7 @@ export default function Login() {
 
   useEffect(() => { document.title = 'Log in | AeroMarine' }, [])
 
-  const restart = () => { setChallenge(''); setCode(''); setPassword(''); setInfo('') }
+  const restart = () => { setChallenge(''); setCode(''); setPassword(''); setError(''); setInfo('') }
 
   async function submit(e) {
     e.preventDefault()
@@ -30,12 +30,13 @@ export default function Login() {
         const res = await api.verifyCode({ challenge, code })
         token.set(res.token)
         localStorage.setItem('fj_role', res.role)
-        location.assign(res.role === 'admin' ? '/admin' : '/employer')   // full load so auth state is re-read
+        const home = { admin: '/admin', employer: '/employer', hr: '/hr', seeker: '/seeker' }
+        location.assign(home[res.role] || '/login')   // full load so auth state is re-read
       }
     } catch (err) {
-      setError(err.message)
       setCode('')
       if (err.data?.restart) restart()
+      setError(err.message)   // set after restart() so the message stays visible
     } finally { setBusy(false) }
   }
 
@@ -52,7 +53,7 @@ export default function Login() {
           <p className="login-portal">{challenge ? 'Verify it is you' : 'Sign in'}</p>
           <p className="login-subtitle">{challenge
             ? 'Enter the 6-digit code we emailed you. It expires in 10 minutes.'
-            : 'For employers and administrators'}</p>
+            : 'For job seekers, employers and administrators'}</p>
         </div>
 
         {error && <p className="login-error" role="alert"><i className="bi bi-exclamation-circle" /> {error}</p>}
@@ -82,10 +83,14 @@ export default function Login() {
 
         {challenge
           ? <div className="login-links">
-            <button type="button" className="linklike" onClick={resend}>Send a new code</button>
-            <button type="button" className="linklike" onClick={restart}>Start again</button>
-          </div>
-          : <p className="login-register">Hiring? <Link to="/register/employer">Register as an employer</Link></p>}
+              <button type="button" className="linklike" onClick={resend}>Send a new code</button>
+              <button type="button" className="linklike" onClick={restart}>Start again</button>
+            </div>
+          : <>
+              <p className="login-register">Hiring? <Link to="/register/employer">Register as an employer</Link></p>
+              <p className="login-register">Looking for work? <Link to="/register">Create an account</Link></p>
+              <p className="login-register"><Link to="/reset-password">Forgot password?</Link></p>
+            </>}
       </div>
     </div>
   )

@@ -12,7 +12,7 @@ async function request(path, { method = 'GET', body } = {}) {
   const headers = isForm ? {} : { 'Content-Type': 'application/json' }
   if (token.get()) headers.Authorization = `Token ${token.get()}`
   const res = await fetch(BASE + path, { method, headers, body: isForm ? body : body && JSON.stringify(body) })
-  if (res.status === 401) { token.clear(); if (/^\/(admin|employer)/.test(location.pathname)) location.assign('/login') }
+  if (res.status === 401) { token.clear(); if (/^\/(admin|employer|hr|seeker)/.test(location.pathname)) location.assign('/login') }
   const data = res.status === 204 ? null : await res.json().catch(() => null)
   if (!res.ok) {
     const error = new Error(data?.detail || (data ? JSON.stringify(data) : 'Request failed'))
@@ -60,12 +60,82 @@ export const api = {
   listings: params => request(`/listings/${qs(params)}`),
   openings: slug => request(`/companies/${slug}/openings/`),
   employers: resource('admin/employers'),
+  recruiters: resource('admin/recruiters'),
+  assignments: resource('admin/assignments'),
+  hr: { ...resource('hr/applications'), share: id => post(`/hr/applications/${id}/share/`),
+    jobs: resource('hr/jobs'),
+    interviews: resource('hr/interviews'),
+    reports: () => request('/hr/reports/'),
+  },
   employer: {
     jobs: resource('employer/jobs'),
     applications: resource('employer/applications'),
     company: () => request('/employer/company/'),
     saveCompany: body => request('/employer/company/', { method: 'PATCH', body }),
     stats: () => request('/employer/stats/'),
+  },
+  seeker: {
+    register: body => post('/auth/register/seeker/', body),
+    uploadCv: body => post('/seeker/cv/', body),
+    documents: () => request('/seeker/documents/'),
+    addDocument: body => post('/seeker/documents/', body),
+    removeDocument: id => request(`/seeker/documents/${id}/`, { method: 'DELETE' }),
+    matches: () => request('/seeker/matches/'),
+    apply: (slug, body) => post(`/seeker/apply/${slug}/`, body),
+    overview: () => request('/seeker/overview/'),
+    profile: () => request('/seeker/profile/'),
+    saveProfile: body => request('/seeker/profile/', { method: 'PATCH', body }),
+    saved: resource('seeker/saved'),
+    education: resource('seeker/education'),
+    experience: resource('seeker/experience'),
+    licences: resource('seeker/licences'),
+  },
+  hiring: {
+    pipeline: () => request('/hiring/pipeline/'),
+    offer: body => post('/hiring/offers/', body),
+    respond: (id, answer) => post(`/hiring/offers/${id}/respond/`, { answer }),
+    schedule: body => post('/hiring/interviews/', body),
+  },
+  account: {
+    get: () => request('/account/'),
+    save: body => request('/account/', { method: 'PATCH', body }),
+    password: body => post('/account/password/', body),
+    close: body => post('/account/close/', body),
+    notifications: () => request('/account/notifications/'),
+    readAll: () => post('/account/notifications/'),
+    forgot: body => post('/auth/forgot/', body),
+    reset: body => post('/auth/reset/', body),
+  },
+  inbox: { get: () => request('/inbox/'), send: body => post('/inbox/', body) },
+  alerts: resource('seeker/alerts'),
+  templates: resource('admin/email-templates'),
+  tools: {
+    candidates: q => request(`/hr/candidates/${qs({ q })}`),
+    calendar: () => request('/hr/calendar/'),
+    assessments: resource('hr/assessments'),
+    tasks: resource('hr/tasks'),
+  },
+  setup: {
+    seekers: resource('admin/seekers'),
+    lookups: resource('admin/lookups'),
+    settings: () => request('/admin/settings/'),
+    saveSettings: body => request('/admin/settings/', { method: 'PATCH', body }),
+  },
+  documents: id => request(`/documents/${id}/`),
+  downloadDocument: (id, doc) => download(`/documents/${id}/${doc}/`),
+  extras: {
+    skills: resource('seeker/skills'),
+    references: resource('seeker/references'),
+    courses: resource('courses'),
+    plans: resource('billing/plans'),
+    payments: resource('billing/payments'),
+    companyDocuments: resource('company-documents'),
+    downloadCompanyDocument: id => download(`/company-documents/${id}/file/`),
+    team: () => request('/employer/team/'),
+    addMember: body => post('/employer/team/', body),
+    removeMember: id => request(`/employer/team/${id}/`, { method: 'DELETE' }),
+    roles: () => request('/admin/roles/'),
+    saveRole: body => post('/admin/roles/', body),
   },
   stats: () => request('/admin/stats/'),
   sponsored: {

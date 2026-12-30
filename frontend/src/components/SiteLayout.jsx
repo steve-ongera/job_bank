@@ -44,7 +44,7 @@ export default function SiteLayout() {
       </nav>
       <div className="auth">
         <Link to="/login">Log in</Link>
-        <Dead className="btn ghost signup">Sign up</Dead>
+        <Link className="btn ghost signup" to="/register">Sign up</Link>
         <Link className="btn employers" to="/employer">Employers</Link>
       </div>
       <button type="button" className="menu-btn" aria-label="Menu" aria-expanded={menu} aria-controls="site-menu" onClick={() => setMenu(!menu)}>
