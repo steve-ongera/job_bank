@@ -5,7 +5,9 @@ from django.contrib.auth import authenticate, get_user_model
 from django.contrib.auth.signals import user_logged_in
 from django.contrib.auth.password_validation import validate_password
 from django.db import transaction
+from rest_framework.exceptions import PermissionDenied
 from django.utils import timezone
+from django.db.models import Q
 from rest_framework import mixins, permissions, serializers, viewsets
 from rest_framework.authtoken.models import Token
 from rest_framework.decorators import api_view, permission_classes, throttle_classes
@@ -13,6 +15,8 @@ from rest_framework.response import Response
 from . import audit, security
 from .models import Application, Company, EmployerProfile, Job
 from .models_ops import LoginChallenge
+from .models_setup import PlatformSetting
+from .models_hr import role_of
 from .serializers import ApplicationSerializer, CompanySerializer, JobSerializer
 from .views import Applications, LoginThrottle
 
@@ -50,10 +54,10 @@ def login(request):
         audit.log("login_blocked", request=request, label=identifier)
         return _locked()
     user = authenticate(username=identifier, password=password) or authenticate(username=username, password=password)
-    if not user or not (user.is_staff or getattr(user, "employer_profile", None)):
+    if not user or not role_of(user):
         return _locked() if security.record_failure(identifier, request, "login_failed") else _wrong()
-    if not user.is_staff and not user.employer_profile.is_approved:
-        return Response({"detail": "Your employer account is waiting for approval."}, status=403)
+    if role_of(user) == "pending":
+        return Response({"detail": "Your account is waiting for approval."}, status=403)
     if not user.email:
         return Response({"detail": "This account has no email address. Ask an administrator to add one."}, status=400)
     try:
@@ -99,7 +103,7 @@ def verify_code(request):
     token = Token.objects.create(user=user)
     user_logged_in.send(sender=type(user), request=request._request, user=user)
     audit.log("login", request=request, actor=user, target=user)
-    return Response({"token": token.key, "role": "admin" if user.is_staff else "employer"})
+    return Response({"token": token.key, "role": role_of(user)})
 
 
 @api_view(["POST"])
@@ -145,6 +149,8 @@ class RegisterSerializer(serializers.Serializer):
 @permission_classes([permissions.AllowAny])
 @throttle_classes([LoginThrottle])
 def register_employer(request):
+    if not PlatformSetting.current().allow_employer_signup:
+        return Response({"detail": "Registration is closed at the moment."}, status=403)
     form = RegisterSerializer(data=request.data)
     form.is_valid(raise_exception=True)
     d = form.validated_data
@@ -167,11 +173,17 @@ class OwnCompanySerializer(CompanySerializer):
 
 class OwnApplicationSerializer(ApplicationSerializer):
     class Meta(ApplicationSerializer.Meta):
-        exclude = ["applicant", "admin_notes"]
-        read_only_fields = ["job", "full_name", "email", "phone", "experience_years", "cover_letter", "cv"]
+        exclude = ["applicant", "admin_notes", "cv"]
+        extra_kwargs = {}
+        read_only_fields = ["job", "full_name", "email", "phone", "experience_years", "cover_letter"]
 
     def validate(self, data):
         return data  # only status is writable here
+
+
+def profile_percent(company):
+    weights = {"name": 10, "about": 20, "email": 15, "phone": 15, "city": 15, "address": 15, "logo": 5, "website": 5}
+    return sum(weight for field, weight in weights.items() if getattr(company, field))
 
 
 class MyJobs(viewsets.ModelViewSet):
@@ -181,7 +193,10 @@ class MyJobs(viewsets.ModelViewSet):
         return Job.objects.filter(company=self.request.user.employer_profile.company)
 
     def perform_create(self, serializer):
-        serializer.save(company=self.request.user.employer_profile.company)
+        company = self.request.user.employer_profile.company
+        if profile_percent(company) < 90:
+            raise PermissionDenied("Complete at least 90% of your company profile before posting a job.")
+        serializer.save(company=company)
 
 
 class MyApplications(mixins.ListModelMixin, mixins.RetrieveModelMixin, mixins.UpdateModelMixin, viewsets.GenericViewSet):
@@ -190,7 +205,8 @@ class MyApplications(mixins.ListModelMixin, mixins.RetrieveModelMixin, mixins.Up
     cv = Applications.cv
 
     def get_queryset(self):
-        return Application.objects.filter(job__company=self.request.user.employer_profile.company).select_related("job__company")
+        return Application.objects.filter(job__company=self.request.user.employer_profile.company).filter(
+            Q(job__assignment__isnull=True) | Q(shortlist__isnull=False)).select_related("job__company")
 
 
 @api_view(["GET", "PATCH"])

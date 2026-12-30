@@ -69,3 +69,5 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "private_media"  # holds CVs: urls.py serves only sponsored/ and company_logos/
 
 SITE_URL = "http://localhost:5173"  # change to https://your-domain when live
+
+FRONTEND_URL = "http://localhost:5173"
