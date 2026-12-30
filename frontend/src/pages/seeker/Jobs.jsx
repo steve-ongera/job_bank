@@ -5,6 +5,7 @@ import useLoad from '../../hooks/useLoad'
 import Status from '../../components/Status.jsx'
 import { PageHead, Pager, fetchAll } from '../../components/ui.jsx'
 import { api } from '../../services/api'
+import ApplyBox from './ApplyBox.jsx'
 
 const SIZE = 15
 const pay = j => j.salary_min || j.salary_max
@@ -17,7 +18,6 @@ export default function Jobs({ mode = 'all' }) {
   const [what, setWhat] = useState('')
   const [where, setWhere] = useState('')
   const [page, setPage] = useState(1)
-  const [letter, setLetter] = useState('')
   const [message, setMessage] = useState('')
   const [hidden, setHidden] = useState(() => JSON.parse(localStorage.getItem('fj_hidden_jobs') || '[]'))
   const { data, error } = useLoad(
@@ -46,7 +46,6 @@ export default function Jobs({ mode = 'all' }) {
     setHidden(next)
     if (j.slug === slug) navigate(base)
   }
-  const apply = () => run(async () => { await api.seeker.apply(job.slug, { cover_letter: letter }); setLetter(''); setMessage('Application sent') })
 
   return <>
     <PageHead title={{ all: 'Browse jobs', saved: 'Saved jobs', recommended: 'Recommended jobs' }[mode]} sub={`${rows.length} jobs`} />
@@ -74,12 +73,10 @@ export default function Jobs({ mode = 'all' }) {
         <h1>{job.title}</h1>
         <p>{job.company_name}, {job.location}<br />{[job.job_type, pay(job)].filter(Boolean).join(', ')}</p>
         {message && <p role="status"><strong>{message}</strong></p>}
+        {job.apply_url && <p><a className="btn ghost" href={job.apply_url} target="_blank" rel="noreferrer">Apply on company website</a></p>}
         {me.applied.includes(job.id) ? <p><span className="tag">Applied</span></p>
-          : me.completion < 100 ? <div className="alert--warning">Your profile is {me.completion}% complete. Add: {me.missing.join(', ')}. <Link to="/seeker/profile">Complete profile</Link></div>
-          : <>
-            <textarea className="u-full" aria-label="Cover letter" placeholder="Cover letter (optional)" value={letter} onChange={e => setLetter(e.target.value)} />
-            <button className="btn u-mt-2" onClick={apply}>Apply now</button>
-          </>}
+          : !me.can_apply ? <div className="alert--warning">Your profile is {me.completion}% complete. Reach 80% and upload a CV to apply here. <Link to="/seeker/profile">Complete profile</Link></div>
+          : <ApplyBox key={job.id} job={job} onDone={() => { setMessage('Application sent'); setVersion(v => v + 1) }} />}
         {[['Description', job.description], ['Responsibilities', job.responsibilities], ['Requirements', job.requirements], ['Benefits', job.benefits]]
           .map(([title, text]) => text && <section key={title}><h3 className="u-mt-4">{title}</h3><p className="pre">{text}</p></section>)}
       </article>}

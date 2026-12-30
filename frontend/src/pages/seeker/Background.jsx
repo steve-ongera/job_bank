@@ -7,7 +7,7 @@ import { api } from '../../services/api'
 const levels = [['certificate', 'Certificate'], ['diploma', 'Diploma'], ['degree', 'Degree'], ['masters', 'Masters or higher']]
 const dates = [['start_date', 'Start date', 'date', true], ['end_date', 'End date', 'date']]
 
-function Section({ title, resource, fields, label }) {
+export function Section({ title, resource, fields, label, onChange }) {
   const [version, setVersion] = useState(0)
   const [failed, setFailed] = useState('')
   const { data, error } = useLoad(() => fetchAll(resource), `${title}-${version}`)
@@ -15,7 +15,7 @@ function Section({ title, resource, fields, label }) {
 
   const run = async task => {
     setFailed('')
-    try { await task(); setVersion(v => v + 1) } catch (err) { setFailed(err.message) }
+    try { await task(); setVersion(v => v + 1); onChange?.() } catch (err) { setFailed(err.message) }
   }
   const submit = e => {
     e.preventDefault()

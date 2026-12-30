@@ -81,6 +81,8 @@ export const api = {
     addDocument: body => post('/seeker/documents/', body),
     removeDocument: id => request(`/seeker/documents/${id}/`, { method: 'DELETE' }),
     matches: () => request('/seeker/matches/'),
+    extra: () => request('/seeker/extra/'),
+    saveExtra: body => request('/seeker/extra/', { method: 'PATCH', body }),
     apply: (slug, body) => post(`/seeker/apply/${slug}/`, body),
     overview: () => request('/seeker/overview/'),
     profile: () => request('/seeker/profile/'),
@@ -124,6 +126,7 @@ export const api = {
   documents: id => request(`/documents/${id}/`),
   downloadDocument: (id, doc) => download(`/documents/${id}/${doc}/`),
   extras: {
+    licenceTypes: () => request('/seeker/overview/'),
     skills: resource('seeker/skills'),
     references: resource('seeker/references'),
     courses: resource('courses'),

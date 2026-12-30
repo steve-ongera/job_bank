@@ -1,6 +1,6 @@
 // src/App.jsx
 import { lazy, Suspense } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import ProtectedRoute from './components/ProtectedRoute'
 import SiteLayout from './components/SiteLayout'
@@ -24,7 +24,6 @@ const NotFound = lazy(() => import('./pages/website/NotFound'))
 
 // auth
 const Login = lazy(() => import('./pages/auth/Login'))
-const RegisterEmployer = lazy(() => import('./pages/auth/RegisterEmployer'))
 
 // admin
 const AdminDashboard = lazy(() => import('./pages/admin/Dashboard'))
@@ -112,7 +111,7 @@ export default function App() {
             <Route path="/career-advice/:slug" element={<ArticleDetail />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/register/employer" element={<RegisterEmployer />} />
+            <Route path="/register/employer" element={<Navigate to="/register" replace />} />
             <Route path="*" element={<NotFound />} />
           </Route>
 
