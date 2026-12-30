@@ -1,12 +1,12 @@
 // src/pages/Home.jsx
 import { Fragment, useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import useLoad from '../hooks/useLoad'
-import Status from '../components/Status.jsx'
-import Sidebar from '../components/Sidebar.jsx'
-import CompanyListing from '../components/CompanyListing.jsx'
-import AdSlot from '../components/AdSlot.jsx'
-import { api } from '../services/api'
+import useLoad from '../../hooks/useLoad'
+import Status from '../../components/Status.jsx'
+import Sidebar from '../../components/Sidebar.jsx'
+import CompanyListing from '../../components/CompanyListing.jsx'
+import AdSlot from '../../components/AdSlot.jsx'
+import { api } from '../../services/api'
 
 export default function Home() {
   const [params, setParams] = useSearchParams()

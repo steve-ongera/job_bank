@@ -10,18 +10,21 @@ import PageLoader from './components/PageLoader'
 import CookieBanner from './components/CookieBanner'
 
 // Pages are lazy-loaded; the layouts and loader stay eager.
-const Home = lazy(() => import('./pages/Home'))
-const JobDetail = lazy(() => import('./pages/JobDetail'))
-const Apply = lazy(() => import('./pages/Apply'))
-const Companies = lazy(() => import('./pages/Companies'))
-const CompanyDetail = lazy(() => import('./pages/CompanyDetail'))
-const CareerAdvice = lazy(() => import('./pages/CareerAdvice'))
-const ArticleDetail = lazy(() => import('./pages/ArticleDetail'))
-const About = lazy(() => import('./pages/About'))
-const Contact = lazy(() => import('./pages/Contact'))
-const NotFound = lazy(() => import('./pages/NotFound'))
-const Login = lazy(() => import('./pages/Login'))
-const RegisterEmployer = lazy(() => import('./pages/RegisterEmployer'))
+// website
+const Home = lazy(() => import('./pages/website/Home'))
+const JobDetail = lazy(() => import('./pages/website/JobDetail'))
+const Apply = lazy(() => import('./pages/website/Apply'))
+const Companies = lazy(() => import('./pages/website/Companies'))
+const CompanyDetail = lazy(() => import('./pages/website/CompanyDetail'))
+const CareerAdvice = lazy(() => import('./pages/website/CareerAdvice'))
+const ArticleDetail = lazy(() => import('./pages/website/ArticleDetail'))
+const About = lazy(() => import('./pages/website/About'))
+const Contact = lazy(() => import('./pages/website/Contact'))
+const NotFound = lazy(() => import('./pages/website/NotFound'))
+
+// auth
+const Login = lazy(() => import('./pages/auth/Login'))
+const RegisterEmployer = lazy(() => import('./pages/auth/RegisterEmployer'))
 
 // admin
 const AdminDashboard = lazy(() => import('./pages/admin/Dashboard'))

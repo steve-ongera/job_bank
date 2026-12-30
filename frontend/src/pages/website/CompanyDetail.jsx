@@ -1,10 +1,10 @@
 // src/pages/CompanyDetail.jsx
 import { useEffect } from 'react'
 import { useParams } from 'react-router-dom'
-import CompanyPosting from '../components/CompanyPosting'
-import Status from '../components/Status'
-import useLoad from '../hooks/useLoad'
-import { api } from '../services/api'
+import CompanyPosting from '../../components/CompanyPosting'
+import Status from '../../components/Status'
+import useLoad from '../../hooks/useLoad'
+import { api } from '../../services/api'
 
 export default function CompanyDetail() {
   const { slug } = useParams()

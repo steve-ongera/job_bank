@@ -1,11 +1,11 @@
 // src/pages/Apply.jsx
 import { useParams } from 'react-router-dom'
-import useLoad from '../hooks/useLoad'
-import Status from '../components/Status.jsx'
-import SendForm from '../components/SendForm.jsx'
-import Field from '../components/Field.jsx'
-import Page from '../components/Page.jsx'
-import { api } from '../services/api'
+import useLoad from '../../hooks/useLoad'
+import Status from '../../components/Status.jsx'
+import SendForm from '../../components/SendForm.jsx'
+import Field from '../../components/Field.jsx'
+import Page from '../../components/Page.jsx'
+import { api } from '../../services/api'
 
 export default function Apply() {
   const { slug } = useParams()

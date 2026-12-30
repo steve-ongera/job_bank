@@ -1,9 +1,9 @@
 // src/pages/RegisterEmployer.jsx
 import { useState } from 'react'
-import Field from '../components/Field'
-import Page from '../components/Page'
-import SendForm from '../components/SendForm'
-import { api } from '../services/api'
+import Field from '../../components/Field'
+import Page from '../../components/Page'
+import SendForm from '../../components/SendForm'
+import { api } from '../../services/api'
 
 function PasswordField() {
   const [show, setShow] = useState(false)

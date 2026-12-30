@@ -1,11 +1,11 @@
 // src/pages/JobDetail.jsx
 import { useEffect } from 'react'
 import { useParams } from 'react-router-dom'
-import AdSlot from '../components/AdSlot'
-import CompanyPosting from '../components/CompanyPosting'
-import Status from '../components/Status'
-import useLoad from '../hooks/useLoad'
-import { api } from '../services/api'
+import AdSlot from '../../components/AdSlot'
+import CompanyPosting from '../../components/CompanyPosting'
+import Status from '../../components/Status'
+import useLoad from '../../hooks/useLoad'
+import { api } from '../../services/api'
 
 export default function JobDetail() {
   const { slug } = useParams()

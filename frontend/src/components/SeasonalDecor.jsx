@@ -1,5 +1,5 @@
 // src/components/SeasonalDecor.jsx: greeting and edge animations for the search bar
-import '../occasions.css'
+import '../styles/occasions.css'
 
 const COLOURS = {
   'new-year': ['#fbbf24', '#fde68a', '#67e8f9'],

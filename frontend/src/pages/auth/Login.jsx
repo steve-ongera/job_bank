@@ -1,8 +1,8 @@
 // src/pages/Login.jsx
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { api, token } from '../services/api'
-import '../portal.css'
+import { api, token } from '../../services/api'
+import '../../styles/portal.css'
 
 export default function Login() {
   const [challenge, setChallenge] = useState('')

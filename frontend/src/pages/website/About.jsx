@@ -1,7 +1,7 @@
 // src/pages/About.jsx
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import Page from '../components/Page.jsx'
+import Page from '../../components/Page.jsx'
 
 const description = 'AeroMarine is a job board for aviation and marine jobs in Kenya. Find pilot, cabin crew, engineering, seafarer and port vacancies and apply with your CV.'
 
