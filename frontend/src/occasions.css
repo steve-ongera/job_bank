@@ -1,0 +1,27 @@
+/* src/occasions.css */
+.band { position: relative; overflow: hidden; }
+.band .search { position: relative; z-index: 2; }
+/* Absolute, so the greeting never adds height to the bar */
+.occasion-greeting { position: absolute; z-index: 2; top: 0; left: 0; right: 0; margin: 0; padding: 0 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #fde68a; text-align: center; font-size: 11px; font-weight: 500; line-height: 14px; }
+.decor { position: absolute; top: 0; bottom: 0; width: 230px; pointer-events: none; z-index: 1; }
+.decor-left { left: 0; -webkit-mask-image: linear-gradient(to right, #000 60%, transparent); mask-image: linear-gradient(to right, #000 60%, transparent); }
+.decor-right { right: 0; -webkit-mask-image: linear-gradient(to left, #000 60%, transparent); mask-image: linear-gradient(to left, #000 60%, transparent); }
+/* Uploaded images: show the whole picture, scaled to the bar, with no fade */
+.decor:has(img) { width: clamp(90px, calc((100% - 1080px) / 2 + 12px), 300px); -webkit-mask-image: none; mask-image: none; }
+.decor img { position: absolute; top: 4px; left: 6px; width: calc(100% - 12px); height: calc(100% - 8px); object-fit: contain; }
+.burst { position: absolute; width: 0; height: 0; }
+.burst i { position: absolute; width: 3px; height: 9px; border-radius: 3px; background: currentColor; box-shadow: 0 0 6px currentColor; animation: burst 2s var(--delay) ease-out infinite both; }
+.snow, .confetti { position: absolute; top: -10px; width: 5px; height: 5px; animation: fall var(--time) var(--delay) linear infinite; }
+.snow { border-radius: 50%; }
+.confetti { height: 10px; }
+.moon { position: absolute; left: 45%; top: 18px; color: #fbbf24; font-size: 42px; animation: sway 3s ease-in-out infinite alternate; }
+.star { position: absolute; bottom: 18px; color: #fde68a; animation: twinkle 1.6s var(--delay) ease-in-out infinite alternate; }
+@keyframes burst {
+  from { opacity: 1; transform: rotate(var(--angle)) translateY(0) scaleY(.3); }
+  to { opacity: 0; transform: rotate(var(--angle)) translateY(-52px) scaleY(1); }
+}
+@keyframes fall { to { transform: translate(14px, 240px) rotate(360deg); } }
+@keyframes sway { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+@keyframes twinkle { from { opacity: .25; transform: scale(.7); } to { opacity: 1; transform: scale(1.1); } }
+@media (max-width: 760px) { .decor { width: 100px; opacity: .45; } .occasion-greeting { font-size: 12px; line-height: 18px; } }
+@media (prefers-reduced-motion: reduce) { .decor * { animation: none !important; } }
