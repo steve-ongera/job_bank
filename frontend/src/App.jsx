@@ -7,7 +7,7 @@ import SiteLayout from './components/SiteLayout'
 import AdminLayout from './components/AdminLayout'
 import EmployerLayout from './components/EmployerLayout'
 import PageLoader from './components/PageLoader'
-import CookieBanner from './components/CookieBanner'
+import PrivacyChoices from './components/PrivacyChoices'
 
 // Pages are lazy-loaded; the layouts and loader stay eager.
 // website
@@ -96,7 +96,7 @@ export default function App() {
           </Route>
         </Routes>
       </Suspense>
-      <CookieBanner />
+      <PrivacyChoices />
     </AuthProvider>
   )
 }
