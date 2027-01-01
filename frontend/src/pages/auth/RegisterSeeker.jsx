@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../../services/api'
-import '../../styles/portal.css'
+import AuthShell from '../../components/AuthShell.jsx'
 
 // The label shows inside the box; aria-label keeps it readable for screen readers
 const Field = ({ label, type = 'text', required = true, ...rest }) =>
@@ -43,13 +43,7 @@ export default function Register() {
     finally { setBusy(false) }
   }
 
-  return <div className="login-page"><div className="login-card">
-    <p style={{ margin: '0 0 12px', fontSize: 13 }}>
-      {previous
-        ? <button type="button" className="linklike" onClick={goBack}><i className="bi bi-arrow-left" /> Back</button>
-        : <Link to="/"><i className="bi bi-arrow-left" /> Home</Link>}
-    </p>
-    <div className="login-header"><h1 className="login-title">AeroMarine</h1><p className="login-portal">Create your account</p></div>
+  return <AuthShell tab="register" back={previous ? goBack : null}>
     {error && <p className="login-error" role="alert">{error}</p>}
 
     {step === 'account' && <form className="reg-form" onSubmit={next}>
@@ -92,5 +86,5 @@ export default function Register() {
     {step === 'done' && <p className="login-subtitle">Account created. <Link to="/login">Sign in</Link></p>}
     {step === 'pending' && <p className="login-subtitle">Registered. An administrator must approve your company before you can sign in.</p>}
     <p className="login-register">Already registered? <Link to="/login">Sign in</Link></p>
-  </div></div>
+  </AuthShell>
 }

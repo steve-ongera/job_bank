@@ -1,0 +1,38 @@
+/* src/styles/auth.css: layout only, colours come from the theme variables */
+.login-page.auth { display: block; padding: 0; background: #fff; }
+
+.auth-split { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+.auth-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 40px 48px; background: var(--sky); text-align: center; }
+.auth-side img { width: 100%; max-width: 480px; height: auto; border-radius: 12px; }
+.auth-side h2 { margin: 8px 0 0; font-size: 28px; line-height: 1.25; color: var(--navy); }
+.auth-side p { margin: 0; max-width: 460px; font-size: 15px; color: #5c7079; }
+
+.auth-main { display: flex; align-items: center; justify-content: center; padding: 40px 24px; }
+.auth-box { width: 100%; max-width: 420px; }
+.auth-box .login-title { text-align: center; }
+.auth-back { margin: 0 0 16px; font-size: 13px; }
+
+.auth-tabs { display: flex; justify-content: center; gap: 40px; margin: 16px 0 24px; }
+.login-page .auth-tabs a { padding: 4px 0 8px; border-bottom: 3px solid transparent; font-size: 20px; color: #5c7079; text-decoration: none; }
+.login-page .auth-tabs a.on { border-color: var(--teal); color: var(--teal); }
+
+.login-page .auth .login-input, .login-page.auth .login-input { height: 52px; margin: 0; border-radius: 10px; }
+.login-page .reg-form { display: flex; flex-direction: column; gap: 16px; }
+.login-page .reg-password { position: relative; }
+.login-page .reg-password .login-input { padding-right: 46px; }
+.login-page .reg-password .login-eye { top: 9px; }
+.login-page select.login-input { padding: 0 14px; font-family: Inter, sans-serif; cursor: pointer; }
+.login-page .login-input::placeholder,
+.login-page select.login-input:has(option[value=""]:checked) { color: #5c7079; }
+.login-page .login-submit { height: 52px; border-radius: 10px; }
+
+.auth-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
+.login-page .auth-row label, .login-page .reg-consent { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.login-page .reg-consent { align-items: flex-start; }
+.auth-row input, .reg-consent input { flex: none; width: 16px; height: 16px; margin: 0; }
+
+
+@media (max-width: 900px) {
+  .auth-split { grid-template-columns: 1fr; min-height: 0; }
+  .auth-side { display: none; }
+}

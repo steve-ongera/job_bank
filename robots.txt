@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /admin
+Disallow: /employer
+Disallow: /login
+Disallow: /jobs/*/apply
+
+# Replace with your real domain before going live
+Sitemap: https://YOUR-DOMAIN/sitemap.xml

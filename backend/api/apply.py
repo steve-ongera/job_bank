@@ -155,25 +155,3 @@ def matches(request):
                      "applied": list(my_applications(request.user).values_list("job_id", flat=True)),
                      "completion": percent, "missing": missing,
                      "can_apply": bool(profile.cv) and percent >= APPLY_AT})
-
-
-@api_view(["POST"])
-@permission_classes([IsSeeker])
-def apply(request, slug):
-    user, profile = request.user, request.user.seeker_profile
-    job = get_object_or_404(Job, slug=slug)
-    percent, missing = completion(profile)
-    if not profile.cv or percent < APPLY_AT:
-        return Response({"detail": "Complete your profile first: " + ", ".join(missing)}, status=400)
-    if not job.is_open:
-        return Response({"detail": "This job is closed."}, status=400)
-    if Application.objects.filter(job=job, email__iexact=user.email).exists():
-        return Response({"detail": "You have already applied for this job."}, status=400)
-    item = Application(job=job, applicant=user, full_name=str(request.data.get("full_name") or user.get_full_name() or user.email)[:140], email=user.email,
-                       phone=str(request.data.get("phone") or profile.phone)[:30],
-                       experience_years=min(int(y), 60) if (y := str(request.data.get("experience_years", ""))).isdigit() else profile.experience_years,
-                       cover_letter=str(request.data.get("cover_letter", ""))[:4000])
-    with profile.cv.open("rb") as source:
-        item.cv.save(profile.cv.name.rsplit("/", 1)[-1], ContentFile(source.read()), save=False)
-    item.save()
-    return Response(status=201)

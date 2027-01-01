@@ -1,0 +1,16 @@
+/* src/styles/footer.css: layout only. Colours stay as set in index.css */
+.site-footer .footer-cols { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; }
+.site-footer .footer-cols h4 { text-transform: uppercase; }
+.site-footer .footer-cols h4::after { width: 100%; height: 2px; }
+.site-footer .footer-cols a { color: inherit; }
+
+.footer-lower { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 64px; padding-block: 32px; border-top: 1px solid #ccc; }
+.footer-help { display: grid; gap: 12px; }
+.site-footer .footer-help a, .site-footer .footer-legal .linklike { color: inherit; }
+.footer-legal { display: flex; flex-wrap: wrap; gap: 24px; margin-left: auto; align-self: flex-end; }
+
+@media (max-width: 900px) { .site-footer .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) {
+  .site-footer .footer-cols { grid-template-columns: 1fr; }
+  .footer-legal { margin-left: 0; }
+}

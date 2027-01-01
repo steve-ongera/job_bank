@@ -1,10 +1,14 @@
 // src/services/api.js
 const BASE = '/api'
 
+// "Keep me logged in" off: the token lasts only until the tab is closed
 export const token = {
-  get: () => localStorage.getItem('fj_token'),
-  set: t => localStorage.setItem('fj_token', t),
-  clear: () => { localStorage.removeItem('fj_token'); localStorage.removeItem('fj_role') },
+  get: () => localStorage.getItem('fj_token') || sessionStorage.getItem('fj_token'),
+  set: (t, remember = !sessionStorage.getItem('fj_token')) => {
+    (remember ? sessionStorage : localStorage).removeItem('fj_token')
+    ;(remember ? localStorage : sessionStorage).setItem('fj_token', t)
+  },
+  clear: () => { localStorage.removeItem('fj_token'); sessionStorage.removeItem('fj_token'); localStorage.removeItem('fj_role') },
 }
 
 async function request(path, { method = 'GET', body } = {}) {
@@ -83,7 +87,6 @@ export const api = {
     matches: () => request('/seeker/matches/'),
     extra: () => request('/seeker/extra/'),
     saveExtra: body => request('/seeker/extra/', { method: 'PATCH', body }),
-    apply: (slug, body) => post(`/seeker/apply/${slug}/`, body),
     overview: () => request('/seeker/overview/'),
     profile: () => request('/seeker/profile/'),
     saveProfile: body => request('/seeker/profile/', { method: 'PATCH', body }),
@@ -140,6 +143,13 @@ export const api = {
     roles: () => request('/admin/roles/'),
     saveRole: body => post('/admin/roles/', body),
   },
+  questions: {
+    get: slug => request(`/job-questions/${slug}/`),
+    save: (slug, questions) => request(`/job-questions/${slug}/`, { method: 'PUT', body: { questions } }),
+    answers: slug => request(`/job-answers/${slug}/`),
+  },
+  readCv: body => post('/cv-read/', body),
+  applyTo: (slug, body) => post(`/job-apply/${slug}/`, body),
   stats: () => request('/admin/stats/'),
   sponsored: {
     serve: placements => request(`/sponsored/${qs({ placements: placements.join(',') })}`),

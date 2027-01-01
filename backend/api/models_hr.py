@@ -38,3 +38,4 @@ from . import models_setup  # noqa: E402,F401
 from . import models_docs  # noqa: E402,F401
 from . import models_extras  # noqa: E402,F401
 from . import models_profile  # noqa: E402,F401
+from . import models_questions  # noqa: E402,F401

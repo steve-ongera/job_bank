@@ -12,6 +12,7 @@ from . import setup
 from . import apply
 from . import extras, roles
 from . import profile_extra
+from . import questions
 from .occasions import Occasions, current_occasion
 from api.sitemap import sitemap_xml
 
@@ -59,7 +60,6 @@ urlpatterns = [
     path("seeker/documents/", apply.documents),
     path("seeker/documents/<int:pk>/", apply.remove_document),
     path("seeker/matches/", apply.matches),
-    path("seeker/apply/<slug:slug>/", apply.apply),
     path("documents/<int:application>/", apply.application_documents),
     path("documents/<int:application>/<int:pk>/", apply.application_document),
     path("employer/team/", extras.team),
@@ -67,6 +67,10 @@ urlpatterns = [
     path("admin/roles/", roles.staff_roles),
     path("seeker/extra/", profile_extra.extra),
     path("seeker/<int:pk>/cv/", profile_extra.my_cv),
+    path("job-questions/<slug:slug>/", questions.questions),
+    path("job-answers/<slug:slug>/", questions.job_answers),
+    path("cv-read/", questions.read_cv),
+    path("job-apply/<slug:slug>/", questions.apply_to_job),
     path("listings/", views.listings),
     path("occasion/", current_occasion),
     # "sponsored", not "ads": ad blockers block URLs containing "ads"
