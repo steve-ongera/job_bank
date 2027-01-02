@@ -5,6 +5,7 @@ import PageLoader from './PageLoader.jsx'
 import SuggestInput from './SuggestInput.jsx'
 import SeasonalDecor from './SeasonalDecor.jsx'
 import { api } from '../services/api'
+import logo from '../assets/aeromarine-logo.svg'
 
 const footerColumns = [
   ['Candidates', ['Job Listing', 'CV Review', 'CV Job Description Matcher', 'Blog', 'CV Writing', 'Job Trends', 'Tax Calculator', 'Companies Hiring']],
@@ -35,7 +36,9 @@ export default function SiteLayout() {
   }
   return <>
     <header className="site-header"><div className="wrap top">
-      <Link to="/" className="logo">AeroMarine</Link>
+      <Link to="/" className="logo">
+        <img src={logo} alt="AeroMarine" height="36" style={{ display: 'block', width: 'auto', maxWidth: '100%' }} />
+      </Link>
       <nav id="site-menu" className={menu ? 'open' : ''}>
         <Link to="/?sector=aviation">Aviation</Link>
         <Link to="/?sector=marine">Marine</Link>
