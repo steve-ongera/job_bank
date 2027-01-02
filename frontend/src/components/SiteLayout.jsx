@@ -1,12 +1,10 @@
 // src/components/SiteLayout.jsx
 import { Suspense, useEffect, useState } from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import Dead from './DeadLink.jsx'
 import PageLoader from './PageLoader.jsx'
 import SuggestInput from './SuggestInput.jsx'
 import SeasonalDecor from './SeasonalDecor.jsx'
 import { api } from '../services/api'
-import { openCookieSettings } from '../services/consent'
 
 const footerColumns = [
   ['Candidates', ['Job Listing', 'CV Review', 'CV Job Description Matcher', 'Blog', 'CV Writing', 'Job Trends', 'Tax Calculator', 'Companies Hiring']],
@@ -14,6 +12,12 @@ const footerColumns = [
   ['Sharing', ['Job Widget', 'XML Feed', 'Sitemap (HTML)', 'Testimonials', 'Help - FAQs', 'Advertise']],
   ['AeroMarine Sites', ['AeroMarine Kenya', 'AeroMarine Uganda', 'AeroMarine Tanzania', 'AeroMarine Rwanda', 'AeroMarine South Africa']],
 ]
+
+// floats at the bottom right of the screen
+const toTopStyle = {
+  position: 'fixed', right: 20, bottom: 20, zIndex: 900, width: 44, height: 44, margin: 0, padding: 0,
+  borderRadius: '50%', borderBottom: '1px solid var(--line)', boxShadow: '0 4px 12px rgba(0,0,0,.2)',
+}
 
 export default function SiteLayout() {
   const nav = useNavigate()
@@ -39,7 +43,7 @@ export default function SiteLayout() {
         <Link to="/career-advice">Career advice</Link>
         <Link to="/about">About</Link>
         <Link to="/contact">Contact</Link>
-        <Link to="/register/employer">Post jobs</Link>
+        <Link to="/register">Post jobs</Link>
         <Link to="/employer" className="menu-only">Employers</Link>
       </nav>
       <div className="auth">
@@ -55,17 +59,18 @@ export default function SiteLayout() {
     <div className="band">
       <SeasonalDecor occasion={occasion} />
       <form className={`wrap search${detailed ? ' detailed' : ''}`} onSubmit={search}>
-      <h2 className="search-title">Search for Jobs</h2>
-      <div className="search-main">
-        <label><i className="bi bi-briefcase" /><SuggestInput type="job" name="q" placeholder="Company name or job title" aria-label="Company name or job title" /></label>
-        <button className="search-icon" aria-label="Search"><i className="bi bi-search" /></button>
-      </div>
-      <button type="button" className="detail-toggle" aria-expanded={detailed} onClick={() => setDetailed(!detailed)}>
-        Detailed Search <i className={`bi bi-chevron-${detailed ? 'up' : 'down'}`} />
-      </button>
-      <label className="search-location"><i className="bi bi-geo-alt" /><SuggestInput type="location" name="location" placeholder="Location" aria-label="Location" /></label>
-      <button className="btn search-go">Search jobs <i className="bi bi-search" /></button>
-    </form></div>
+        <h2 className="search-title">Search for Jobs</h2>
+        <div className="search-main">
+          <label><i className="bi bi-briefcase" /><SuggestInput type="job" name="q" placeholder="Company name or job title" aria-label="Company name or job title" /></label>
+          <button className="search-icon" aria-label="Search"><i className="bi bi-search" /></button>
+        </div>
+        <button type="button" className="detail-toggle" aria-expanded={detailed} onClick={() => setDetailed(!detailed)}>
+          Detailed Search <i className={`bi bi-chevron-${detailed ? 'up' : 'down'}`} />
+        </button>
+        <label className="search-location"><i className="bi bi-geo-alt" /><SuggestInput type="location" name="location" placeholder="Location" aria-label="Location" /></label>
+        <button className="btn search-go">Search jobs <i className="bi bi-search" /></button>
+      </form>
+    </div>
     <main className="wrap"><Suspense fallback={<PageLoader />}><Outlet /></Suspense></main>
 
     <footer className="site-footer"><div className="wrap">
@@ -82,15 +87,10 @@ export default function SiteLayout() {
           </div>)}
       </div>
       <div className="footer-bottom">
-        <Link to="/about">About</Link>
-        <Link to="/contact">Contact</Link>
-        <span>Privacy Policy</span>
-        <span>Terms</span>
-        <button type="button" className="linklike" onClick={openCookieSettings}>Cookie settings</button>
-        <strong>info@aeromarine.co.ke</strong>
         <span>Copyright © {new Date().getFullYear()} AeroMarine</span>
       </div>
-      <button type="button" className="to-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top">
+      <button type="button" className="to-top" style={toTopStyle} aria-label="Back to top"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
         <i className="bi bi-chevron-up" />
       </button>
     </div></footer>
